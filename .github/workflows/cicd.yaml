@@ -1,0 +1,53 @@
+
+# name: Streamflix Backend CI/CD
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+#   pull_request:
+#     branches:
+#       - main
+
+# jobs:
+#   build:
+#     name: Build Docker Image
+#     runs-on: self-hosted
+
+#     steps:
+#       - name: Checkout Source Code
+#         uses: actions/checkout@v4
+
+#       - name: Check Docker Version
+#         run: docker --version
+
+#       - name: Build Docker Image
+#         run: docker build -t streamflix-backend:latest .
+
+#       - name: Verify Docker Image
+###       run: docker images streamflix-backend
+
+
+
+name: Build and Push
+
+on: 
+  push:
+    branches:
+      - main
+
+jobs:
+  build: 
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Check out the repository
+      uses: actions/checkout@v2
+
+    - name: Docker build
+      run: |
+        hostnamectl
+
+
+         
