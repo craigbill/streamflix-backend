@@ -47,8 +47,11 @@ jobs:
 
     - name: Docker build
       run: |
-        docker build -t streamflix-backend:latest .
-        docker images
+        echo "${{ vars.ENV_FILE }}" > .env 
+        ls -la 
+        cat .env
+        # docker build -t streamflix-backend:latest .
+        # docker images
 
 
          
