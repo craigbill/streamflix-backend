@@ -1,57 +1,56 @@
 
-# name: Streamflix Backend CI/CD
-
-# on:
-#   push:
-#     branches:
-#       - main
-
-#   pull_request:
-#     branches:
-#       - main
-
-# jobs:
-#   build:
-#     name: Build Docker Image
-#     runs-on: self-hosted
-
-#     steps:
-#       - name: Checkout Source Code
-#         uses: actions/checkout@v4
-
-#       - name: Check Docker Version
-#         run: docker --version
-
-#       - name: Build Docker Image
-#         run: docker build -t streamflix-backend:latest .
-
-#       - name: Verify Docker Image
-###       run: docker images streamflix-backend
-
-
-
 name: Build and Push
 
-on: 
+on:
   push:
     branches:
       - main
 
 jobs:
-  build: 
+  build:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - name: Check out the repository
-      uses: actions/checkout@v2
+      - name: Check out the repository
+        uses: actions/checkout@v4
 
-    - name: Docker build
-      run: |
-        echo "${{ vars.ENV_FILE }}" > .env 
-        ls -la 
-        cat .env
-        docker build -t streamflix-backend:latest .
-        docker images
+      # - name: Create .env file
+      #   env:
+      #     ENV_FILE: ${{ secrets.ENV_FILE }}
+      #   run: |
+      #     printf '%s' "$ENV_FILE" > .env
 
+      - name: Create .env file
+        run: |
+          echo "${{ vars.ENV_FILE }}" > .env
+          cat .env 
 
-         
+      # - name: Configure AWS credentials
+      #   uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      #     aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      #     aws-region: ${{ vars.AWS_REGION }}
+
+      # - name: Login to Amazon ECR
+      #   id: login-ecr
+      #   uses: aws-actions/amazon-ecr-login@v2
+
+      # - name: Docker build
+      #   env:
+      #     ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      #     ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+      #   run: |
+      #     docker build -t streamflix-backend:latest .
+      #     docker tag streamflix-backend:latest $ECR_REGISTRY/$ECR_REPOSITORY:latest
+
+      # - name: Push Docker image to ECR
+      #   env:
+      #     ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      #     ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+      #   run: |
+      #     docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+
+      # - name: Verify Docker images
+      #   run: |
+      #     docker images
