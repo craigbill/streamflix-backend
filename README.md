@@ -1,4 +1,5 @@
 # Streamflix Backend
+note i am practicing
 
 ## Description
 Streamflix is a movie streaming application backend built using Node.js, Express, and MongoDB.
